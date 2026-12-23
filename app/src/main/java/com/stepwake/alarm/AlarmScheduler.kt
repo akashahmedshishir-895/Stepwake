@@ -55,7 +55,12 @@ object AlarmScheduler {
             Intent(context, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        am.setAlarmClock(AlarmManager.AlarmClockInfo(triggerAtMillis, showIntent), alarmIntent(context))
+        try {
+            am.setAlarmClock(AlarmManager.AlarmClockInfo(triggerAtMillis, showIntent), alarmIntent(context))
+        } catch (e: SecurityException) {
+            // Exact alarms refused on this device: fall back to the closest inexact alarm.
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, alarmIntent(context))
+        }
     }
 
     private fun alarmIntent(context: Context): PendingIntent =

@@ -3,6 +3,10 @@ package com.stepwake.alarm
 import android.Manifest
 import android.app.NotificationManager
 import android.app.TimePickerDialog
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import androidx.appcompat.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -67,6 +71,22 @@ class MainActivity : AppCompatActivity() {
             if (!rendering) setEnabled(checked)
         }
         binding.fixButton.setOnClickListener { fixIssue() }
+        showLastCrashIfAny()
+    }
+
+    private fun showLastCrashIfAny() {
+        val prefs = getSharedPreferences(StepWakeApp.CRASH_PREFS, Context.MODE_PRIVATE)
+        val crash = prefs.getString(StepWakeApp.KEY_CRASH, null) ?: return
+        prefs.edit().remove(StepWakeApp.KEY_CRASH).apply()
+        AlertDialog.Builder(this)
+            .setTitle("StepWake crashed last time")
+            .setMessage(crash.take(1500))
+            .setPositiveButton("Copy") { _, _ ->
+                (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager)
+                    .setPrimaryClip(ClipData.newPlainText("crash", crash))
+            }
+            .setNegativeButton("Close", null)
+            .show()
     }
 
     override fun onResume() {
@@ -104,7 +124,7 @@ class MainActivity : AppCompatActivity() {
         store.enabled = enabled
         AlarmScheduler.schedule(this)
         if (enabled) {
-            requestMissingPermissions()
+            runCatching { requestMissingPermissions() }
             Toast.makeText(this, getString(R.string.toast_alarm_set, timeUntilText()), Toast.LENGTH_LONG).show()
         }
         render()
