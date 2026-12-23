@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StepWake</string>
+    <string name="tagline">Walk to wake up</string>
+
+    <string name="channel_name">Ringing alarm</string>
+    <string name="channel_description">Shown while your alarm is ringing</string>
+    <string name="notif_title">Alarm ringing</string>
+    <plurals name="notif_text">
+        <item quantity="one">Walk %d more step to stop the alarm</item>
+        <item quantity="other">Walk %d more steps to stop the alarm</item>
+    </plurals>
+
+    <!-- Main screen -->
+    <string name="alarm_label">Alarm</string>
+    <string name="steps_title">Steps to switch it off</string>
+    <string name="steps_count">%d steps</string>
+    <string name="steps_hint">About %d m of walking</string>
+    <string name="rings_in">Rings in %s</string>
+    <string name="alarm_off">Alarm is off</string>
+    <string name="less_than_minute">less than a minute</string>
+    <string name="minutes_only">%d min</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+    <string name="toast_alarm_set">Alarm set: rings in %s</string>
+    <string name="footnote">Once it rings, it can\'t be snoozed, muted or closed. Only walking your steps stops it.</string>
+    <string name="fix">Fix</string>
+    <string name="issue_notifications">Notifications are blocked, so the alarm screen may not appear over other apps. Sound will still play.</string>
+    <string name="issue_full_screen">Allow full-screen alerts so the alarm screen can show over your lock screen.</string>
+    <string name="issue_steps">Step-sensor permission is off. The alarm will count steps with motion detection instead, which is less accurate.</string>
+
+    <!-- Ring screen -->
+    <string name="ring_title">Time to walk!</string>
+    <string name="ring_of_steps">of %d steps</string>
+    <plurals name="ring_remaining">
+        <item quantity="one">%d more step to stop the alarm</item>
+        <item quantity="other">%d more steps to stop the alarm</item>
+    </plurals>
+    <string name="ring_done_title">Good morning!</string>
+    <string name="ring_done_text">Alarm stopped. Have a great day.</string>
+    <string name="ring_hint">Keep the phone with you and walk.</string>
+</resources>

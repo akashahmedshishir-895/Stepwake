@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- clock face -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,56m-24,0a24,24 0 1,0 48,0a24,24 0 1,0 -48,0"
+        android:strokeColor="#FFB703"
+        android:strokeWidth="5" />
+    <!-- hands -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,42L54,56L63,62"
+        android:strokeColor="#FFB703"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5" />
+    <!-- bells -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M31,38L38,30"
+        android:strokeColor="#FFB703"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M77,38L70,30"
+        android:strokeColor="#FFB703"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <!-- feet -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M40,76L35,84"
+        android:strokeColor="#FFB703"
+        android:strokeLineCap="round"
+        android:strokeWidth="5" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M68,76L73,84"
+        android:strokeColor="#FFB703"
+        android:strokeLineCap="round"
+        android:strokeWidth="5" />
+</vector>
